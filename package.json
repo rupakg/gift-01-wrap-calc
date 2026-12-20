@@ -1,0 +1,16 @@
+{
+  "name": "wrap-calc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Wrap Calc: how much wrapping paper a box needs. Plain HTML/CSS/JS, no dependencies.",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/",
+    "build": "node scripts/check-repo.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

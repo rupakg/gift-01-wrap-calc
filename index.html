@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Per-app edits: data-gift (gift number from series-config), data-skin, title/meta below, and the <main> content. -->
+<html lang="en" data-skin="warm" data-gift="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wrap Calc</title>
+  <meta name="description" content="Work out how much wrapping paper a box needs, with the overlap allowance shown, a cutting diagram, formulas, and cm or inches.">
+  <meta name="theme-color" content="#FBF6EE">
+
+  <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
+       Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wrap Calc">
+  <meta property="og:description" content="Work out how much wrapping paper a box needs, with the overlap allowance shown, a cutting diagram, formulas, and cm or inches.">
+  <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wrap Calc">
+  <meta name="twitter:description" content="Work out how much wrapping paper a box needs, with the overlap allowance shown, a cutting diagram, formulas, and cm or inches.">
+  <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="site-main" id="main" tabindex="-1">
+    <div class="container container--narrow">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true"></div>
+        <svg class="hero-gift" viewBox="0 0 160 140" aria-hidden="true" focusable="false">
+          <ellipse cx="80" cy="128" rx="58" ry="7" fill="currentColor" opacity="0.12"/>
+          <rect x="22" y="58" width="116" height="66" rx="6" fill="var(--accent)"/>
+          <rect x="14" y="42" width="132" height="24" rx="6" fill="var(--accent)"/>
+          <rect x="14" y="42" width="132" height="24" rx="6" fill="#fff" opacity="0.14"/>
+          <rect x="70" y="42" width="20" height="82" fill="var(--text)" opacity="0.85"/>
+          <g class="fx-ribbon-bow" fill="var(--text)"><path d="M80 42 56 18c-9-7-22 5-14 14l18 10Z"/><path d="M80 42 104 18c9-7 22 5 14 14l-18 10Z"/><circle cx="80" cy="42" r="7" fill="var(--accent)" stroke="var(--text)" stroke-width="3"/></g>
+        </svg>
+        <p class="eyebrow" id="gift-eyebrow"></p>
+        <h1 class="fx-fade-rise" id="app-title">Wrap Calc</h1>
+        <p class="fx-fade-rise lede" style="--i: 1">Measure the box, get the paper. Wrap Calc shows the sheet size, the overlap it allows for, a cutting diagram and the formulas, in cm or inches.</p>
+      </div>
+
+      <div class="bezel fx-fade-rise" style="--i: 2">
+        <form class="card calc" id="calc-form" novalidate autocomplete="off">
+          <h2 class="h-sm">Your box</h2>
+          <fieldset class="units">
+            <legend class="visually-hidden">Units</legend>
+            <label class="seg"><input type="radio" name="unit" value="cm" checked><span>cm</span></label>
+            <label class="seg"><input type="radio" name="unit" value="in"><span>in</span></label>
+          </fieldset>
+
+          <div class="grid3">
+            <div><label for="in-l">Length (<span class="unit-label">cm</span>)</label><input id="in-l" type="number" inputmode="decimal" min="0" step="0.1" required></div>
+            <div><label for="in-w">Width (<span class="unit-label">cm</span>)</label><input id="in-w" type="number" inputmode="decimal" min="0" step="0.1" required></div>
+            <div><label for="in-h">Height (<span class="unit-label">cm</span>)</label><input id="in-h" type="number" inputmode="decimal" min="0" step="0.1" required></div>
+          </div>
+
+          <h2 class="h-sm">Allowances</h2>
+          <div class="grid2">
+            <div><label for="in-seam">Seam overlap (<span class="unit-label">cm</span>)</label><input id="in-seam" type="number" inputmode="decimal" min="0" step="0.1"></div>
+            <div><label for="in-end">End trim (<span class="unit-label">cm</span>)</label><input id="in-end" type="number" inputmode="decimal" min="0" step="0.1"></div>
+          </div>
+          <p class="hint">Seam overlap is the extra paper where the two edges meet and get taped. End trim is the extra at each end beyond the fold, for tucking and neat corners.</p>
+          <div class="grid2">
+            <div><label for="in-roll">Roll width, optional (<span class="unit-label">cm</span>)</label><input id="in-roll" type="number" inputmode="decimal" min="0" step="0.1"></div>
+            <div class="reset-cell"><button type="button" class="btn btn--ghost" id="reset-defaults">Reset allowances</button></div>
+          </div>
+
+          <p class="try">Try an example:</p>
+          <div class="chips">
+            <button type="button" class="chip" id="ex-shoebox">Shoebox 30 x 20 x 10 cm</button>
+            <button type="button" class="chip" id="ex-cube">Cube 15 cm</button>
+            <button type="button" class="chip" id="ex-book">Book box 12 x 9 x 4 in</button>
+          </div>
+          <p class="errors" id="errors" role="alert"></p>
+        </form>
+      </div>
+
+      <section class="results" id="results" aria-labelledby="res-h" aria-live="polite" hidden>
+        <h2 id="res-h">Paper you need</h2>
+        <p class="print-only" id="print-summary"></p>
+        <div class="answer">
+          <p class="answer-num" id="paper-size"></p>
+          <p class="answer-sub" id="paper-alt"></p>
+          <p class="answer-sub" id="paper-area"></p>
+          <p class="answer-sub roll" id="roll-result" hidden></p>
+          <p class="answer-sub" id="layout-note"></p>
+        </div>
+
+        <h2>Cutting diagram</h2>
+        <div class="diagram-wrap" id="diagram-wrap"></div>
+        <ul class="legend" aria-label="Diagram key">
+          <li><i class="k k-box"></i>Box sides</li>
+          <li><i class="k k-flap"></i>End flaps</li>
+          <li><i class="k k-seam"></i>Seam overlap</li>
+          <li><i class="k k-fold"></i>Fold lines</li>
+        </ul>
+
+        <p class="hint">Diagram is not to scale; the printed numbers are what matter.</p>
+
+        <h2>The formulas</h2>
+        <p id="formula-key" class="hint"></p>
+        <ol class="formulas" id="formulas"></ol>
+        <p class="hint">Cut size is the exact result rounded up, so you are never short. These are estimates for a standard single wrap with folded ends; thick or slippery paper, ribbon, or a very uneven box may need a little more.</p>
+
+        <h2 class="no-print">Other ways to lay the paper</h2>
+        <div class="table-scroll no-print">
+          <table class="compare">
+            <thead><tr><th scope="col">Box side across</th><th scope="col">Sheet</th><th scope="col" id="compare-head-area">Area</th><th scope="col"><span class="visually-hidden">Note</span></th></tr></thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+
+        <div class="actions no-print">
+          <button type="button" class="btn" id="print-btn">Print the cutting guide</button>
+        </div>
+      </section>
+
+      <div class="ribbon-row" id="ribbon-slot" aria-hidden="true"></div>
+
+      <p class="data-as-of" id="data-as-of" hidden></p>
+
+      <div class="share">
+        <button type="button" class="btn" id="share-btn">Share this gift</button>
+        <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
+        <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
