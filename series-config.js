@@ -3,6 +3,24 @@ const config = {
   "seriesName": "Playing Santa: Gifts Unwrapped",
   "titlePattern": "Playing Santa, Unwrapping Gift {n}: {app}",
   "disclaimer": "Disclaimer: Provided as-is, with no warranty. Use at your own risk.",
+  "author": {
+    "name": "Rupak Ganguly",
+    "url": "https://rupakganguly.com",
+    "follow": [
+      {
+        "label": "Substack",
+        "url": "https://rupakganguly.substack.com/"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/rupakg"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/rupakg/"
+      }
+    ]
+  },
   "licenseUrl": "https://opensource.org/license/mit",
   "hubUrl": "https://playing-santa-hub.vercel.app/",
   "newsletterUrl": "",
@@ -28,7 +46,7 @@ const config = {
       "stack": "Plain, URL hash, localStorage",
       "effort": "M",
       "skin": "warm",
-      "accent": "#8A4B08",
+      "accent": "#1E6B3A",
       "appUrl": "",
       "postUrl": ""
     },
