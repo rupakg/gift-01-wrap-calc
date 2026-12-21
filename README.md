@@ -1,6 +1,18 @@
 # Wrap Calc (Gift 1)
 
-Enter a box's length, width and height and get the wrapping paper sheet size, with the seam overlap and end trim shown, a cutting diagram (inline SVG) and the formulas with your numbers filled in. Works in cm and inches. Optional roll width picks the layout that uses the least roll. Part of the "Playing Santa: Gifts Unwrapped" series. Free, MIT licensed, provided as-is.
+Enter a box's length, width and height and get the wrapping paper sheet size, with the seam overlap and end trim shown, a cutting diagram (inline SVG) and the formulas with your numbers filled in. Works in cm and inches. Optional roll width picks the layout that uses the least roll. Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/). Free, MIT licensed, provided as-is.
+
+## How to use
+
+1. Open the app and pick your units, **cm** or **in**.
+2. Enter the box's **Length**, **Width** and **Height**. No box handy? Tap one of the examples (Shoebox, Cube or Book box) to fill them in.
+3. Check the **Allowances**. Seam overlap and end trim start at sensible defaults; change them for thick paper or neat corners, or press **Reset allowances**.
+4. If your paper comes on a roll, enter the **Roll width** (optional). The app then picks the layout that uses the least roll.
+5. Read **Paper you need**: the sheet size to cut, with the overlap and trim shown.
+6. Follow the **Cutting diagram** to mark and cut the sheet. Open **The formulas** to see the working with your numbers, or **Other ways to lay the paper** to compare the three layouts.
+7. Press **Print the cutting guide** to take it to the wrapping table, or use **Share this gift** to pass the app on.
+
+Your numbers are remembered in your browser only, so the app is ready where you left off.
 
 ## Stack
 
