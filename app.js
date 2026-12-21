@@ -2,7 +2,7 @@
 import config from "./series-config.js";
 import { getGift, renderHeader, renderFooter, applyGiftTheme } from "./shell.js";
 import { initShare } from "./share.js";
-import { sparkleSVG, ribbonSVG } from "./tokens/graphics.js";
+import { sparkleSVG } from "./tokens/graphics.js";
 import { toCm, fromCm, cutSize, layouts, validate, DEFAULTS_CM } from "./calc.js";
 import { diagramSVG } from "./diagram.js";
 
@@ -26,7 +26,6 @@ const STORE = "wrapcalc.v1";
 
 document.querySelector(".hero-art").innerHTML =
   `<span class="spark spark-1">${sparkleSVG({ size: 20, index: 0 })}</span><span class="spark spark-2">${sparkleSVG({ size: 14, index: 2 })}</span><span class="spark spark-3">${sparkleSVG({ size: 16, index: 4 })}</span>`;
-$("ribbon-slot").innerHTML = ribbonSVG({ width: 240, height: 48 });
 
 const dec = (v) => (Math.round(v * 100) / 100).toString();
 function fmt(cm) {

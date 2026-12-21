@@ -69,8 +69,6 @@
 .compare thead th { color: var(--muted); font-weight: 600; }
 .compare .is-best { background: var(--accent-soft); font-weight: 600; }
 .actions { margin-top: var(--space-6); }
-.ribbon-row { margin-top: var(--space-7); color: var(--accent); --ribbon-dark: var(--text); overflow: hidden; }
-.ribbon-row svg { width: 100%; max-width: 15rem; height: auto; }
 .print-only { display: none; }
 
 /* Diagram reveal: opacity only, skipped under reduced motion. */
@@ -87,7 +85,7 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .fx-dg, .fx-fade-rise, .fx-reveal { opacity: 1 !important; transform: none !important; }
   body { background: #fff; color: #000; display: block; }
-  .site-header, .site-footer .footer-links, .skip-link, .hero, .calc, .bezel, .no-print, .share, .ribbon-row { display: none !important; }
+  .site-header, .site-footer .footer-links, .skip-link, .hero, .calc, .bezel, .no-print, .share { display: none !important; }
   .print-only { display: block; font-weight: 600; }
   .site-main { padding: 0; }
   .results { margin-top: 0; }
