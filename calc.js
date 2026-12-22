@@ -1,4 +1,4 @@
-// Wrap Calc maths. Pure functions, no DOM, so they run in the browser and in Node tests.
+// Wrap Calc math. Pure functions, no DOM, so they run in the browser and in Node tests.
 // All internal values are in centimetres; the UI converts for display.
 //
 // Method: the paper wraps once around the box ("around"), with a seam overlap, and the two

@@ -49,7 +49,7 @@ All three choices of `a` are computed and the smallest sheet is recommended (or,
 
 ## Files
 
-- `calc.js` pure maths (no DOM); `diagram.js` SVG builder; `app.js` UI wiring
+- `calc.js` pure math (no DOM); `diagram.js` SVG builder; `app.js` UI wiring
 - `shell.js`, `share.js`, `series-config.*`, `tokens/`, `scripts/` come from the plain template (do not edit)
 - `og/og.png` original Open Graph image (1200 x 630); its OG tags point at https://gift-01-wrap-calc.vercel.app/
 
