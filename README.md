@@ -1,5 +1,7 @@
 # Wrap Calc (Gift 1)
 
+![Wrap Calc preview](og/og.png)
+
 Enter a box's length, width and height and get the wrapping paper sheet size, with the seam overlap and end trim shown, a cutting diagram (inline SVG) and the formulas with your numbers filled in. Works in cm and inches. Optional roll width picks the layout that uses the least roll. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
